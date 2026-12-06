@@ -1,0 +1,6 @@
+name = "portfolio-ai-proxy"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+OPENROUTER_MODEL = "google/gemma-4-31b-it:free"
