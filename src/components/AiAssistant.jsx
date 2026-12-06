@@ -54,6 +54,9 @@ export default function AiAssistant() {
       });
 
       if (!res.ok) {
+        if (res.status === 429) {
+          throw new Error('Upstream free-tier models are temporarily rate-limited. Please retry in a few seconds.');
+        }
         const errText = await res.text();
         throw new Error(`HTTP ${res.status}: ${errText || 'Worker unavailable'}`);
       }
@@ -66,7 +69,7 @@ export default function AiAssistant() {
         ...prev,
         {
           role: 'assistant',
-          content: `Could not reach the AI proxy (${err.message}). Make sure the Cloudflare Worker script is pasted into \`portfolio-ai-proxy.adityahegde712.workers.dev\` with \`OPENROUTER_KEY\` configured.\n\n[Browse All 28 Projects →](/projects)`,
+          content: `${err.message}\n\n[Browse All 28 Projects →](/projects)`,
         },
       ]);
     } finally {

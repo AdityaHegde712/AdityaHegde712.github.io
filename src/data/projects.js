@@ -52,7 +52,7 @@ export const PROJECTS = [
     architecture: 'WXT + React 19 + Dexie.js IndexedDB v2 with privacy-hardened permissions and Playwright E2E verification.',
     tags: ['TypeScript', 'WXT MV3', 'Dexie.js', 'Playwright'],
     github: 'https://github.com/AdityaHegde712/BetterCanvasView',
-    liveUrl: 'https://chromewebstore.google.com/',
+    liveUrl: 'https://chromewebstore.google.com/detail/alojbmekofnbeoifnelkpgnnjngmbkco?utm_source=item-share-cb',
     liveLabel: 'Web Store',
   },
 

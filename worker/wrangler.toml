@@ -4,3 +4,4 @@ compatibility_date = "2025-01-01"
 
 [vars]
 OPENROUTER_MODEL = "google/gemma-4-31b-it:free"
+OPENROUTER_MODEL2 = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"

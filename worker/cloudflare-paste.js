@@ -62,38 +62,52 @@ export default {
     }
 
     const clientMessages = Array.isArray(body.messages) ? body.messages.slice(-8) : [];
-    const model = env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free';
+    const primaryModel = env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free';
+    const fallbackModel =
+      env.OPENROUTER_MODEL2 || 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free';
+    const candidateModels = [...new Set([primaryModel, fallbackModel].filter(Boolean))];
 
-    const orResponse = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.OPENROUTER_KEY}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://adityahegde712.github.io',
-        'X-Title': 'Aditya Hegde Portfolio AI',
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
-        temperature: 0.3,
-        max_tokens: 700,
-      }),
-    });
+    let lastStatus = 502;
+    let lastError = '';
 
-    if (!orResponse.ok) {
-      const errDetail = await orResponse.text();
-      return new Response(
-        JSON.stringify({ error: `OpenRouter ${orResponse.status}`, detail: errDetail }),
-        { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
+    for (const model of candidateModels) {
+      const orResponse = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.OPENROUTER_KEY}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://adityahegde712.github.io',
+          'X-Title': 'Aditya Hegde Portfolio AI',
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
+          temperature: 0.3,
+          max_tokens: 700,
+        }),
+      });
+
+      if (orResponse.ok) {
+        const data = await orResponse.json();
+        const reply = data?.choices?.[0]?.message?.content || 'No response generated.';
+        return new Response(JSON.stringify({ reply, model }), {
+          status: 200,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        });
+      }
+
+      lastStatus = orResponse.status;
+      lastError = await orResponse.text();
+
+      // Retry next model only on rate limit (429) or transient upstream errors (5xx)
+      if (lastStatus !== 429 && lastStatus < 500) {
+        break;
+      }
     }
 
-    const data = await orResponse.json();
-    const reply = data?.choices?.[0]?.message?.content || 'No response generated.';
-
-    return new Response(JSON.stringify({ reply, model }), {
-      status: 200,
-      headers: { ...cors, 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({ error: `OpenRouter ${lastStatus}`, detail: lastError }),
+      { status: lastStatus === 429 ? 429 : 502, headers: { ...cors, 'Content-Type': 'application/json' } }
+    );
   },
 };
