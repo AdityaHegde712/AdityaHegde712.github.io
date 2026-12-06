@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 const WORKER_URL = 'https://portfolio-ai-proxy.adityahegde712.workers.dev/chat';
 
@@ -18,15 +20,17 @@ const INITIAL_MESSAGES = [
 ];
 
 const STARTER_CHIPS = [
-  'Explain TraceLens GroundingVerifier',
-  'Summarize Edge CV experience',
-  'What did you build with FastAPI?',
+  'Which projects best show production AI & cloud scale?',
+  'What are his strongest engineering metrics & benchmarks?',
+  'How does he prevent LLM hallucinations in agents?',
+  'Summarize his Edge CV & research background',
 ];
 
 export default function AiAssistant() {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const scrollRef = useRef(null);
 
   useEffect(() => {
@@ -83,13 +87,23 @@ export default function AiAssistant() {
   }
 
   return (
-    <div className="ai-card" aria-label="Ask Aditya's AI Assistant">
+    <div className={`ai-card ${expanded ? 'expanded' : ''}`} aria-label="Ask Aditya's AI Assistant">
       <div className="ai-header">
         <div className="ai-title">
           <span>Ask Aditya's AI</span>
           <span className="ai-badge">gemma-4-31b-it</span>
         </div>
-        <span className="ai-badge">28 Projects Indexed</span>
+        <div className="ai-header-actions">
+          <span className="ai-badge">28 Projects Indexed</span>
+          <button
+            type="button"
+            className="ai-expand-btn"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-label={expanded ? 'Collapse chat window' : 'Expand chat window'}
+          >
+            {expanded ? 'Collapse ⤡' : 'Expand ⤢'}
+          </button>
+        </div>
       </div>
 
       <div className="ai-messages" ref={scrollRef}>
@@ -99,7 +113,8 @@ export default function AiAssistant() {
               m.content
             ) : (
               <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
+                remarkPlugins={[remarkGfm, remarkMath]}
+                rehypePlugins={[rehypeKatex]}
                 components={{
                   a: ({ href = '', children }) =>
                     href.startsWith('/projects') ? (

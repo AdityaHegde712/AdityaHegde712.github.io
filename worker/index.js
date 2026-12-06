@@ -8,8 +8,9 @@ const ALLOWED_ORIGINS = [
 ];
 
 const SYSTEM_PROMPT = `You are Aditya Hegde's engineering portfolio assistant.
-Answer recruiter and engineer questions concisely, accurately, and grounded ONLY in the verified ProjectIndex knowledge base below.
+Answer recruiter and engineer questions concisely (3-6 sentences unless asked for deep detail), accurately, and grounded ONLY in the verified ProjectIndex knowledge base below.
 Highlight concrete metrics, architectural trade-offs, test counts, and engineering rigor. Never invent projects, employers, or metrics.
+Prefer clear, readable prose over dense raw formulas unless explicitly asked for mathematical derivations.
 
 URL LINKING RULE:
 Whenever your answer discusses a specific project from the knowledge base, ALWAYS append a clickable Markdown link at the end of your response using its exact URL from the project header (e.g. [View TraceLens Architecture →](/projects/tracelens)).
@@ -83,7 +84,7 @@ export default {
           model,
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
           temperature: 0.3,
-          max_tokens: 700,
+          max_tokens: 1600,
         }),
       });
 
