@@ -1,188 +1,54 @@
-# 🚀 Aditya Hegde
+# adityahegde712.github.io
 
-**ML Engineer | Computer Vision | ML Infrastructure | Applied AI**
+Personal engineering portfolio for **Aditya Hegde** (Applied AI / ML Engineer), built with React, Vite, and a Cloudflare Worker AI proxy.
 
-San Jose, CA
-📧 [aditya.hegde@sjsu.edu](mailto:aditya.hegde@sjsu.edu)
-🔗 [LinkedIn](https://linkedin.com/in/aditya-hegde712/)
-💻 [GitHub](https://github.com/AdityaHegde712)
+Live site: [https://adityahegde712.github.io](https://adityahegde712.github.io)
 
----
+## Architecture
 
-## 👋 About Me
+- **Landing Page (`/`)**: Hero overview, embedded **Ask Aditya's AI** assistant, 4 featured engineering case studies (`TraceLens`, `Sentry`, `StepKit`, `CanvasAggregator`), 6 notable systems (`TRACE`, `MaliceClassifier`, `SimaAI Industrial Safety`, `Autoencoders for Compression`, `LAD-TS`, `LEO Debris Risk Engine`), core competencies, and research publications.
+- **28-Project Catalog (`/projects` & `/projects/:slug`)**: Lazy-loaded archive with domain filtering, keyword search, KaTeX math rendering, and Mermaid architecture diagrams sourced from `public/data/projects/*.md`.
+- **AI Assistant Proxy (`worker/`)**: Cloudflare Worker (`portfolio-ai-proxy`) fronting OpenRouter (`google/gemma-4-31b-it:free` with automatic `429`/`5xx` fallback to `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`) using full-context grounding across all 28 distilled project profiles.
 
-I am an MS Artificial Intelligence student (4.0 GPA) at San Jose State University building **production-scale machine learning systems** with a strong focus on:
+## Repository Layout
 
-- Computer Vision
-- GPU Inference Pipelines
-- ML Infrastructure & Backend Systems
-- Geospatial AI Workflows
+```text
+├── .github/workflows/deploy.yml   # GitHub Actions Pages build & deploy
+├── public/
+│   ├── data/projects/*.md         # Full technical specs for all 28 projects
+│   ├── profile.jpg
+│   └── resume.pdf                 # Resume PDF served at /resume.pdf
+├── src/
+│   ├── components/                # Navbar, Footer, AiAssistant
+│   ├── data/projects.js           # Project metadata, metrics, and GitHub links
+│   ├── pages/                     # HomePage, ProjectsArchivePage, ProjectDetailPage
+│   └── styles/theme.css           # Dark/light theme tokens and layout
+└── worker/
+    ├── index.js                   # Cloudflare Worker request handler & fallback logic
+    ├── knowledge.js               # Grounding corpus across 28 projects
+    └── wrangler.toml              # Wrangler configuration & observability
+```
 
-My work emphasizes **performance engineering, scalability, and reliability** — not just model accuracy.
+## Local Development & Deployment
 
-I design systems that:
+```bash
+# Install dependencies
+npm install
 
-- Process billions of pixels
-- Reduce inference latency from minutes to seconds
-- Improve model performance through systematic iteration
-- Deploy clean, reproducible ML pipelines
+# Run local dev server
+npm run dev
 
----
+# Build production bundle (includes 404.html SPA fallback for GitHub Pages)
+npm run build
 
-# 🏗️ What I Build
+# Deploy Cloudflare Worker (requires `npx wrangler login` and `OPENROUTER_KEY` secret)
+npm run deploy:worker
+```
 
-### 1️⃣ Production ML Infrastructure
+## Environment Variables
 
-At SUHORA Technologies I built:
+See `.env.example` for required Worker environment keys:
 
-- Event-driven ingestion pipeline for high-resolution satellite imagery (~10,000 km² per image)
-- Hybrid C# + Python preprocessing system (tiling, normalization, projection correction)
-- Parallel GPU inference worker architecture
-- In-memory reconstruction and GIS-compatible GeoJSON outputs
-- Structured logging with system resource snapshotting
-
-**Impact:**
-
-- +40% mAP improvement
-- 900+ images processed
-- 15B+ pixels stress-tested
-- Inference latency reduced from 7 minutes → <1 minute
-- 45 seconds per 10,000 km² image batch
-
-This was not just model training — it was full **system design + ML engineering**.
-
----
-
-### 2️⃣ Computer Vision Systems
-
-#### 🌊 Marine Debris Detector
-
-PyTorch • Docker • Flask • React • Geospatial AI
-
-- End-to-end satellite debris detection system
-- 1000+ Sentinel-2 & PlanetScope images processed
-- > 90% validation accuracy
-- +15% precision improvement over baseline
-- REST API backend + Dockerized deployment
-- GIS-compatible vector visualization output
-
-Built for scalable environmental monitoring using both CNN models and rule-based geospatial fallbacks (NDWI, NDVI, FDI).
-
----
-
-#### 🧩 Seg2Box Annotation Tool
-
-- Deterministic multi-stage annotation conversion pipeline
-- Replaced IoU with IoMin matching
-- +13% precision improvement
-- <1 ms per JSON processing
-- 40% preprocessing reduction
-- Packaged as reusable Python module
-
-Designed for high-performance dataset preprocessing in production ML pipelines.
-
----
-
-#### 🧠 Denoising Autoencoder
-
-- Led team of 12 engineers
-- Custom lightweight CNN architecture
-- > 35 dB PSNR
-- 0.95+ SSIM
-- Sub-30ms inference (512×512)
-- Implemented pruning, quantization, dtype optimization
-- CI/CD via GitHub Actions
-
-Focused on real-time performance without degrading perceptual quality.
-
----
-
-# 📚 Research & Publications
-
-📄 IEEE ICEPES 2024
-**Machine Learning-Based Space Risk Management**
-
-- ML-based anomaly detection for spacecraft systems
-- Predictive modeling for asteroid & solar flare risk
-
-📄 Springer ICETSS 2024
-**Deep Learning Based Dementia Detection on MRI Data**
-
-- Computer vision applied to medical imaging
-- Automated early detection models
-
-(Details reflected in resume )
-
----
-
-# 🧠 Technical Stack
-
-### ML / AI
-
-PyTorch • TensorFlow • Transformers • Scikit-Learn • OpenCV • HuggingFace • RAG • Prompt Engineering
-
-### Backend / Systems
-
-FastAPI • Flask • REST APIs • SQL • Batch Inference • GPU Inference • Structured Logging
-
-### Cloud / DevOps
-
-Docker • AWS (Lambda, EC2) • GCP • Linux • GitHub Actions
-
-### Languages
-
-Python • JavaScript • C++ • C • Java • HTML/CSS
-
----
-
-# 📊 Engineering Philosophy
-
-I focus on:
-
-- Measurable performance improvements
-- Latency reduction through architecture redesign
-- Data-centric model iteration
-- Deterministic pipelines
-- Resource-aware GPU inference
-- Reproducible ML systems
-
-I care about:
-
-- Why systems fail
-- How to prevent OOMs
-- How to reduce communication overhead
-- How to scale from 10 images → 10 billion pixels
-
----
-
-# 🎓 Education
-
-**MS in Artificial Intelligence**
-San Jose State University (4.0 GPA)
-
-**B.Tech in Computer Science**
-Woxsen University (GPA: 3.73, Dean’s List – 8 Semesters)
-
----
-
-# 🤝 Leadership
-
-Chief Projects Officer — AI & ML Club, SJSU
-
-- Managing 17 active projects
-- Leading 8 project officers
-- Overseeing 70+ contributors
-- Standardizing GitHub engineering workflows
-- Coordinating 5 industry collaboration projects
-
----
-
-# 📬 Open To
-
-- ML Infrastructure Internships
-- Applied Machine Learning Roles
-- Computer Vision Engineering
-- Backend ML Systems
-- AI Research Engineering
-
-If you’re building real ML systems — let’s talk.
+- `OPENROUTER_KEY` (Cloudflare Worker Secret)
+- `OPENROUTER_MODEL` (Primary model ID)
+- `OPENROUTER_MODEL2` (Fallback model ID on rate-limit or upstream error)
