@@ -84,8 +84,8 @@ export default {
           model,
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
           temperature: 0.3,
-          max_tokens: 3000,
-          reasoning: { effort: 'low' },
+          max_tokens: 8192,
+          reasoning: { effort: 'minimal', max_tokens: 512 },
         }),
       });
 
