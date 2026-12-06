@@ -85,7 +85,7 @@ export default {
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
           temperature: 0.3,
           max_tokens: 8192,
-          reasoning: { effort: 'minimal', max_tokens: 512 },
+          reasoning: { max_tokens: 512 },
         }),
       });
 
