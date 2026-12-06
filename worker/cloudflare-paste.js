@@ -84,17 +84,24 @@ export default {
           model,
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clientMessages],
           temperature: 0.3,
-          max_tokens: 1600,
+          max_tokens: 3000,
+          reasoning: { effort: 'low' },
         }),
       });
 
       if (orResponse.ok) {
         const data = await orResponse.json();
-        const reply = data?.choices?.[0]?.message?.content || 'No response generated.';
-        return new Response(JSON.stringify({ reply, model }), {
-          status: 200,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-        });
+        const msg = data?.choices?.[0]?.message;
+        const content = typeof msg?.content === 'string' ? msg.content.trim() : '';
+        if (content) {
+          return new Response(JSON.stringify({ reply: content, model }), {
+            status: 200,
+            headers: { ...cors, 'Content-Type': 'application/json' },
+          });
+        }
+        lastStatus = 502;
+        lastError = `Model ${model} returned empty content (finish_reason=${data?.choices?.[0]?.finish_reason || 'unknown'})`;
+        continue;
       }
 
       lastStatus = orResponse.status;
